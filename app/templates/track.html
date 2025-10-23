@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Track {{ workout['name'] }} - TrackIt{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h2>{{ workout['name'] }}</h2>
+    <span class="tag">{{ workout['primary_muscle'] }}</span>
+  </header>
+  <form method="post" class="stacked-form">
+    <label for="repetitions">Repetitions</label>
+    <input id="repetitions" name="repetitions" type="number" min="1" required>
+
+    <label for="weight">Weight (kg)</label>
+    <input id="weight" name="weight" type="number" min="0" step="0.5">
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="3" placeholder="Form cues, tempo, etc."></textarea>
+
+    <button type="submit">Save set</button>
+  </form>
+</section>
+{% endblock %}

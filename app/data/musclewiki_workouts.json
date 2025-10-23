@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Barbell Back Squat",
+    "primary_muscle": "Quadriceps",
+    "difficulty": "Intermediate",
+    "equipment": "Barbell",
+    "reference_url": "https://musclewiki.com/Barbell/Biceps/barbell-back-squat"
+  },
+  {
+    "name": "Romanian Deadlift",
+    "primary_muscle": "Hamstrings",
+    "difficulty": "Intermediate",
+    "equipment": "Barbell",
+    "reference_url": "https://musclewiki.com/Barbell/Hamstrings/romanian-deadlift"
+  },
+  {
+    "name": "Dumbbell Bench Press",
+    "primary_muscle": "Chest",
+    "difficulty": "Beginner",
+    "equipment": "Dumbbell",
+    "reference_url": "https://musclewiki.com/Dumbbells/Chest/dumbbell-bench-press"
+  },
+  {
+    "name": "Pull-Up",
+    "primary_muscle": "Back",
+    "difficulty": "Advanced",
+    "equipment": "Bodyweight",
+    "reference_url": "https://musclewiki.com/Bodyweight/Back/pull-up"
+  },
+  {
+    "name": "Seated Cable Row",
+    "primary_muscle": "Back",
+    "difficulty": "Beginner",
+    "equipment": "Cable",
+    "reference_url": "https://musclewiki.com/Cables/Back/seated-row"
+  },
+  {
+    "name": "Overhead Press",
+    "primary_muscle": "Shoulders",
+    "difficulty": "Intermediate",
+    "equipment": "Barbell",
+    "reference_url": "https://musclewiki.com/Barbell/Shoulders/standing-military-press"
+  },
+  {
+    "name": "Lateral Raise",
+    "primary_muscle": "Shoulders",
+    "difficulty": "Beginner",
+    "equipment": "Dumbbell",
+    "reference_url": "https://musclewiki.com/Dumbbells/Shoulders/dumbbell-lateral-raise"
+  },
+  {
+    "name": "Bicep Curl",
+    "primary_muscle": "Biceps",
+    "difficulty": "Beginner",
+    "equipment": "Dumbbell",
+    "reference_url": "https://musclewiki.com/Dumbbells/Biceps/dumbbell-curl"
+  },
+  {
+    "name": "Tricep Pushdown",
+    "primary_muscle": "Triceps",
+    "difficulty": "Beginner",
+    "equipment": "Cable",
+    "reference_url": "https://musclewiki.com/Cables/Triceps/tricep-pushdown"
+  },
+  {
+    "name": "Plank",
+    "primary_muscle": "Core",
+    "difficulty": "Beginner",
+    "equipment": "Bodyweight",
+    "reference_url": "https://musclewiki.com/Bodyweight/Abs/plank"
+  },
+  {
+    "name": "Glute Bridge",
+    "primary_muscle": "Glutes",
+    "difficulty": "Beginner",
+    "equipment": "Bodyweight",
+    "reference_url": "https://musclewiki.com/Bodyweight/Glutes/glute-bridge"
+  }
+]

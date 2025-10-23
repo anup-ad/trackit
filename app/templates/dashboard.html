@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TrackIt{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h2>Your Workouts</h2>
+    <a class="button-link" href="{{ url_for('workout.workouts') }}">Browse workouts</a>
+  </header>
+  {% if user_workouts %}
+    <ul class="workout-list">
+      {% for workout in user_workouts %}
+        <li>
+          <div>
+            <strong>{{ workout['name'] }}</strong>
+            <span class="tag">{{ workout['primary_muscle'] }}</span>
+            {% if workout['difficulty'] %}
+              <span class="tag subtle">{{ workout['difficulty'] }}</span>
+            {% endif %}
+            {% if workout['equipment'] %}
+              <span class="tag subtle">{{ workout['equipment'] }}</span>
+            {% endif %}
+          </div>
+          <a class="button" href="{{ url_for('workout.track', workout_id=workout['workout_id']) }}">Track</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have not saved any workouts yet. <a href="{{ url_for('workout.workouts') }}">Explore the library</a> to get started.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <header class="card-header">
+    <h2>Recent history</h2>
+    <a class="button-link" href="{{ url_for('workout.history') }}">View all</a>
+  </header>
+  {% if recent_logs %}
+    <ul class="history-list">
+      {% for log in recent_logs %}
+        <li>
+          <div>
+            <strong>{{ log['name'] }}</strong>
+            <span class="tag">{{ log['primary_muscle'] }}</span>
+          </div>
+          <div class="history-meta">
+            <span>{{ log['repetitions'] }} reps</span>
+            {% if log['weight'] is not none %}
+              <span>@ {{ '%.1f'|format(log['weight']) }} kg</span>
+            {% endif %}
+            <time datetime="{{ log['logged_at'] }}">{{ log['logged_at'] }}</time>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No workouts logged yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

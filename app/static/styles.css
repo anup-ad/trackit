@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  background-color: #f6f6f8;
+  color: #1f1f29;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #2463eb;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.site-header {
+  background-color: white;
+  border-bottom: 1px solid #e2e4ef;
+}
+
+.site-header .logo a {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.site-header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer {
+  border-top: 1px solid #e2e4ef;
+  background-color: white;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #e2e4ef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 24px rgba(31, 31, 41, 0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-header h2 {
+  margin: 0;
+}
+
+.button,
+button,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  background-color: #2463eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button-link {
+  background: transparent;
+  color: #2463eb;
+  border: 1px solid #2463eb;
+}
+
+.button-link:hover,
+.button-link:focus {
+  background-color: #2463eb;
+  color: white;
+}
+
+button:hover,
+button:focus,
+.button:hover,
+.button:focus {
+  background-color: #1b49b4;
+  transform: translateY(-1px);
+}
+
+.user-tag {
+  font-weight: 600;
+  background-color: #f0f3ff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.stacked-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stacked-form input,
+.stacked-form textarea,
+.filter-form select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #c9cce6;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stacked-form input:focus,
+.stacked-form textarea:focus,
+.filter-form select:focus {
+  border-color: #2463eb;
+  box-shadow: 0 0 0 3px rgba(36, 99, 235, 0.15);
+  outline: none;
+}
+
+.workout-list,
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.workout-list li,
+.history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid #edf0fb;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: #e8edff;
+  color: #1b3c9c;
+  margin-left: 0.4rem;
+}
+
+.tag.subtle {
+  background-color: #f3f5ff;
+  color: #4b4f66;
+}
+
+.history-meta {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.history-meta time {
+  font-size: 0.8rem;
+  color: #6c7086;
+}
+
+.history-meta .notes {
+  font-style: italic;
+  color: #44485f;
+}
+
+.flash-messages {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background-color: #f1f5ff;
+  border: 1px solid #c6d5ff;
+}
+
+.flash.error {
+  background-color: #fff5f5;
+  border-color: #f7c2c0;
+  color: #992525;
+}
+
+.flash.info {
+  background-color: #f6f7fb;
+  border-color: #d6d9ee;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 2rem auto;
+}
+
+.form-footer {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #44485f;
+}
+
+.filter-form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.external {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .site-header .container {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .site-header nav ul {
+    flex-wrap: wrap;
+  }
+
+  .card {
+    padding: 1.2rem;
+  }
+
+  .workout-list li,
+  .history-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-form {
+    width: 100%;
+  }
+}

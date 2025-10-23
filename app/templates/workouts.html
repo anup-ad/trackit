@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Workouts - TrackIt{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h2>Workout library</h2>
+    <form method="get" class="filter-form">
+      <label for="muscle">Muscle group</label>
+      <select id="muscle" name="muscle" onchange="this.form.submit()">
+        <option value="">All muscles</option>
+        {% for muscle in muscles %}
+          <option value="{{ muscle }}" {% if muscle == selected_muscle %}selected{% endif %}>{{ muscle }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </header>
+  {% if workouts %}
+    <ul class="workout-list">
+      {% for workout in workouts %}
+        <li>
+          <div>
+            <strong>{{ workout['name'] }}</strong>
+            <span class="tag">{{ workout['primary_muscle'] or selected_muscle }}</span>
+            {% if workout['difficulty'] %}
+              <span class="tag subtle">{{ workout['difficulty'] }}</span>
+            {% endif %}
+            {% if workout['equipment'] %}
+              <span class="tag subtle">{{ workout['equipment'] }}</span>
+            {% endif %}
+            {% if workout['reference_url'] %}
+              <a class="external" href="{{ workout['reference_url'] }}" target="_blank" rel="noopener">View guide</a>
+            {% endif %}
+          </div>
+          {% if workout['id'] in user_workout_ids %}
+            <span class="tag subtle">Saved</span>
+          {% else %}
+            <form method="post" action="{{ url_for('workout.save_workout', workout_id=workout['id']) }}">
+              <button type="submit">Save</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No workouts found for that muscle group.</p>
+  {% endif %}
+</section>
+{% endblock %}

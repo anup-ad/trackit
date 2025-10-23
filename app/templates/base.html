@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TrackIt{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="logo"><a href="{{ url_for('workout.dashboard') }}">TrackIt</a></h1>
+        <nav>
+          <ul>
+            {% if g.user %}
+              <li><a href="{{ url_for('workout.dashboard') }}">Dashboard</a></li>
+              <li><a href="{{ url_for('workout.workouts') }}">Workouts</a></li>
+              <li><a href="{{ url_for('workout.history') }}">History</a></li>
+              <li><span class="user-tag">{{ g.user['username'] }}</span></li>
+              <li><a href="{{ url_for('auth.logout') }}" class="button-link">Logout</a></li>
+            {% else %}
+              <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+              <li><a href="{{ url_for('auth.register') }}">Register</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Workout data sourced from <a href="https://musclewiki.com" target="_blank" rel="noopener">MuscleWiki</a>.</small>
+      </div>
+    </footer>
+  </body>
+</html>

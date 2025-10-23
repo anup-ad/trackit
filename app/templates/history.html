@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Workout History - TrackIt{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <h2>Workout history</h2>
+  </header>
+  {% if grouped_logs %}
+    <div class="history-group">
+      {% for day, logs in grouped_logs.items() %}
+        <article class="history-day">
+          <h3>{{ day }}</h3>
+          <ul class="history-list">
+            {% for log in logs %}
+              <li>
+                <div>
+                  <strong>{{ log['workout_name'] }}</strong>
+                  <span class="tag">{{ log['primary_muscle'] }}</span>
+                </div>
+                <div class="history-meta">
+                  <span>{{ log['repetitions'] }} reps</span>
+                  {% if log['weight'] is not none %}
+                    <span>@ {{ '%.1f'|format(log['weight']) }} kg</span>
+                  {% endif %}
+                  {% if log['notes'] %}
+                    <span class="notes">“{{ log['notes'] }}”</span>
+                  {% endif %}
+                  <time datetime="{{ log['logged_at'] }}">{{ log['logged_at'][11:] }}</time>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No entries yet. Start tracking your workouts to build your history.</p>
+  {% endif %}
+</section>
+{% endblock %}
